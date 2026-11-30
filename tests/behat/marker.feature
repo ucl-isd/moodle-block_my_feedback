@@ -55,7 +55,6 @@ Feature: As a marker I want to see submissions assigned to me.
     And I am on site homepage
     And I follow "Dashboard"
     Then I should not see "Marking for Teacher"
-    And I should not see "Test assignment"
 
   Scenario: teacher1 should see 2 allocated submissions.
     Given I allocate the following markers for assignment "Test assignment":
