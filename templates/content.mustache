@@ -44,14 +44,14 @@
 
 {{! Mods for feedback and marking. }}
 {{#showassessments}}
-    <h3 class="h4">{{assessmentheader}}</h3>
+    <h3 class="h4 card-title">{{assessmentheader}}</h3>
     {{#assessmentmods}}
         {{> block_my_feedback/mods }}
     {{/assessmentmods}}
 {{/showassessments}}
 
 {{#showmarkings}}
-    <h3 class="h4">{{markingheader}}</h3>
+    <h3 class="h4 card-title">{{markingheader}}</h3>
     {{#markingmods}}
         {{> block_my_feedback/mods }}
     {{/markingmods}}
