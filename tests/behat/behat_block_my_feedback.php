@@ -18,8 +18,10 @@
  * Steps definitions.
  *
  * @package    block_my_feedback
- * @copyright  2025 onwards UCL <m.opitz@ucl.ac.uk>
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 
 use Behat\Gherkin\Node\TableNode;
@@ -28,8 +30,10 @@ use Behat\Gherkin\Node\TableNode;
  * Steps definitions.
  *
  * @package    block_my_feedback
- * @copyright  2025 onwards UCL <m.opitz@ucl.ac.uk>
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 class behat_block_my_feedback extends behat_base {
     /**
@@ -45,160 +49,23 @@ class behat_block_my_feedback extends behat_base {
 
         $assignid = $DB->get_field('assign', 'id', ['name' => $assignname], MUST_EXIST);
         $cm = get_coursemodule_from_instance('assign', $assignid, 0, false, MUST_EXIST);
-        $allocations = $table->getHash();
+        // Moodle 5.2 moved marker allocations into a separate table.
+        $modern = $CFG->branch >= 502;
+        $allocationtable = $modern ? 'assign_allocated_marker' : 'assign_user_flags';
+        $studentfield = $modern ? 'student' : 'userid';
+        $markerfield = $modern ? 'marker' : 'allocatedmarker';
 
-        foreach ($allocations as $allocation) {
+        foreach ($table->getHash() as $allocation) {
             $studentid = $DB->get_field('user', 'id', ['username' => $allocation['Student']], MUST_EXIST);
             $allocatedmarker = $DB->get_field('user', 'id', ['username' => $allocation['Marker']], MUST_EXIST);
-
-            // From MOODLE_502_STABLE on allocated markers have their own database table.
-            if ($CFG->branch >= 502) {
-                if ($record = $DB->get_record('assign_allocated_marker', ['assignment' => $assignid, 'student' => $studentid])) {
-                    $record->marker = $allocatedmarker;
-                    $DB->update_record('assign_allocated_marker', $record);
-                } else {
-                    $record = new \stdClass();
-                    $record->assignment = $assignid;
-                    $record->student = $studentid;
-                    $record->marker = $allocatedmarker;
-                    $DB->insert_record('assign_allocated_marker', $record);
-                }
+            $conditions = ['assignment' => $assignid, $studentfield => $studentid];
+            if ($record = $DB->get_record($allocationtable, $conditions)) {
+                $DB->set_field($allocationtable, $markerfield, $allocatedmarker, ['id' => $record->id]);
             } else {
-                if ($record = $DB->get_record('assign_user_flags', ['assignment' => $assignid, 'userid' => $studentid])) {
-                    $record->allocatedmarker = $allocatedmarker;
-                    $DB->update_record('assign_user_flags', $record);
-                } else {
-                    $record = new \stdClass();
-                    $record->assignment = $assignid;
-                    $record->userid = $studentid;
-                    $record->allocatedmarker = $allocatedmarker;
-                    $DB->insert_record('assign_user_flags', $record);
-                }
+                $DB->insert_record($allocationtable, (object) ($conditions + [$markerfield => $allocatedmarker]));
             }
         }
 
         rebuild_course_cache($cm->course, true);
-    }
-
-    /**
-     * Set a manual Feedback Tracker deadline for an assignment.
-     *
-     * @Given /^I set the feedback due date for assignment "(?P<assignname>[^"]*)" to "(?P<date>[^"]*)"$/
-     * @param string $assignname
-     * @param int $date Moodle Behat transforms date tokens such as ##tomorrow## to a timestamp.
-     * @return void
-     */
-    public function set_assignment_feedback_due_date(string $assignname, int $date): void {
-        global $DB;
-
-        $activity = $this->get_activity_by_name($assignname);
-        if ($activity->modname !== 'assign') {
-            throw new \coding_exception('Activity is not an assignment: ' . $assignname);
-        }
-
-        $gradeitemid = $DB->get_field('grade_items', 'id', [
-            'itemtype' => 'mod',
-            'itemmodule' => 'assign',
-            'iteminstance' => $activity->instanceid,
-        ], MUST_EXIST);
-        $record = $DB->get_record('report_feedback_tracker', ['gradeitem' => $gradeitemid, 'partid' => null]);
-        if ($record) {
-            $DB->set_field('report_feedback_tracker', 'feedbackduedate', $date, ['id' => $record->id]);
-        } else {
-            $DB->insert_record('report_feedback_tracker', (object) [
-                'gradeitem' => $gradeitemid,
-                'partid' => null,
-                'feedbackduedate' => $date,
-            ]);
-        }
-    }
-
-    /**
-     * Create finished quiz attempts for users.
-     *
-     * @Given /^the following quiz attempts exist:$/
-     * @param TableNode $table
-     * @return void
-     */
-    public function the_following_quiz_attempts_exist(TableNode $table): void {
-        global $DB;
-
-        foreach ($table->getHash() as $row) {
-            $activity = $this->get_activity_by_name($row['quiz']);
-            if ($activity->modname !== 'quiz') {
-                throw new \coding_exception('Activity is not a quiz: ' . $row['quiz']);
-            }
-
-            $userid = $DB->get_field('user', 'id', ['username' => $row['user']], MUST_EXIST);
-            $attempt = new \stdClass();
-            $attempt->quiz = $activity->instanceid;
-            $attempt->userid = $userid;
-            $attempt->attempt = 1;
-            $attempt->uniqueid = 0;
-            $attempt->layout = '';
-            $attempt->currentpage = 0;
-            $attempt->preview = 0;
-            $attempt->state = 'finished';
-            $attempt->timestart = time() - HOURSECS;
-            $attempt->timefinish = time() - MINSECS;
-            $attempt->timemodified = time() - MINSECS;
-            $attempt->timecheckstate = 0;
-            $attempt->sumgrades = 0;
-            $DB->insert_record('quiz_attempts', $attempt);
-
-            $cm = get_coursemodule_from_id('quiz', $activity->cmid, 0, false, MUST_EXIST);
-            rebuild_course_cache($cm->course, true);
-        }
-    }
-
-    /**
-     * Get activity data by name.
-     *
-     * @param string $activityname
-     * @return \stdClass
-     */
-    private function get_activity_by_name(string $activityname): \stdClass {
-        global $DB;
-
-        $matches = [];
-        $modules = $DB->get_records('modules', null, '', 'name');
-
-        foreach ($modules as $module) {
-            $tablename = $module->name;
-
-            if (!$DB->get_manager()->table_exists($tablename)) {
-                continue;
-            }
-
-            $columns = $DB->get_columns($tablename);
-            if (!isset($columns['name'])) {
-                continue;
-            }
-
-            $sql = "SELECT cm.id AS cmid, m.name AS modname, cm.instance AS instanceid
-                      FROM {course_modules} cm
-                      JOIN {modules} m ON m.id = cm.module
-                      JOIN {" . $tablename . "} modinstance ON modinstance.id = cm.instance
-                     WHERE m.name = :modname AND modinstance.name = :activityname";
-
-            $records = $DB->get_records_sql($sql, [
-                'modname' => $module->name,
-                'activityname' => $activityname,
-            ]);
-
-            foreach ($records as $record) {
-                $matches[] = $record;
-            }
-        }
-
-        if (count($matches) === 0) {
-            throw new \coding_exception('Could not find activity with name: ' . $activityname);
-        }
-
-        if (count($matches) > 1) {
-            throw new \coding_exception('Activity name is ambiguous (multiple modules found): ' . $activityname);
-        }
-
-        return reset($matches);
     }
 }

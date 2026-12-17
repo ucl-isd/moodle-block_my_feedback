@@ -15,7 +15,6 @@
     @template blocks_my_feedback/content
     Example context (json):
     {
-        "showfeedbacktrackerlink": "true",
         "mods": [
          {
             "icon": "moodleurl/icon.png",
@@ -32,29 +31,34 @@
 }}
 
 {{! Mods for feedback and marking. }}
-<div class="d-flex">
+<div class="d-flex position-relative my-3 pb-1">
 
-    <div class="mr-3 bg-cover bg-light rounded-circle flex-shrink-0" style="background-image: url('{{{icon}}}'); height: 4rem; width: 4rem;"></div>
+    <div class="me-3 bg-cover rounded-circle flex-shrink-0 {{#initials}}userinitials size-50{{/initials}}"
+        style="{{^initials}}background-image: url('{{{icon}}}'); {{/initials}}height: 50px; width: 50px;"
+        aria-hidden="true">{{initials}}</div>
 
     <div>
         <div class="line-clamp-1 text-muted">
-            <small>{{coursename}}</small>
+            <small>
+                {{#duedate}}{{#str}} t:due, block_my_feedback, {{duedate}} {{/str}} · {{/duedate}}
+                {{#releaseddate}}{{releaseddate}} · {{/releaseddate}}
+                {{coursename}}
+            </small>
         </div>
-        <a href="{{{url}}}" class="font-weight-bold line-clamp-2">{{name}}</a>
+        <a href="{{{url}}}" class="line-clamp-2 stretched-link">{{name}}</a>
 
         {{#duedate}}
-            <div class="small">
-                {{#str}} t:due, block_my_feedback {{/str}} {{duedate}}
-                {{#requiremarking}}
-                    · <a href="{{{markingurl}}}">{{#str}} t:needmarking, block_my_feedback, {{requiremarking}} {{/str}}</a>
-                {{/requiremarking}}
-            </div>
+            {{#requiremarking}}
+                <small>
+                    {{#str}} t:needmarking, block_my_feedback, {{requiremarking}} {{/str}}
+                </small>
+            {{/requiremarking}}
         {{/duedate}}
 
-        {{#releaseddate}}
+        {{#tutorname}}
             <div class="small">
-                {{#tutorname}}{{.}} · {{/tutorname}} {{releaseddate}}
+                {{.}}
             </div>
-        {{/releaseddate}}
+        {{/tutorname}}
     </div>
 </div>

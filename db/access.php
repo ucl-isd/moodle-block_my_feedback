@@ -17,9 +17,11 @@
 /**
  * Plugin capabilities for the block_my_feedback plugin.
  *
- * @package   block_my_feedback
- * @copyright 2023 Stuart Lamour
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    block_my_feedback
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 
 defined('MOODLE_INTERNAL') || die();

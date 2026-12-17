@@ -12,49 +12,57 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template blocks_my_feedback/content
+    @template block_my_feedback/content
     Example context (json):
     {
-        "showfeedbacktrackerlink": "true",
-        "mods": [
-         {
-            "icon": "moodleurl/icon.png",
-            "coursename": "A course",
-            "name": "A mod",
-            "url": "foo.php",
-            "duedate": "10th Jan 2023",
-            "tutorname": "Bob Smith",
-            "date": "24th March 2023",
-            "requiremarking": "3"
-         }
+        "showassessments": true,
+        "assessmentheader": "Feedback for Alex",
+        "assessmentmods": [
+            {
+                "initials": "BS",
+                "coursename": "A course",
+                "name": "An assessment",
+                "url": "/mod/assign/view.php?id=1",
+                "releaseddate": "24th Mar",
+                "tutorname": "Bob Smith"
+            }
+        ],
+        "showmarkings": true,
+        "markingheader": "Marking for Alex",
+        "markingmods": [
+            {
+                "icon": "https://example.com/course-image.png",
+                "coursename": "A course",
+                "name": "An assignment",
+                "url": "/mod/assign/view.php?id=2",
+                "duedate": "10th Apr",
+                "requiremarking": 3
+            }
         ]
     }
 }}
 
 {{! Mods for feedback and marking. }}
 {{#showassessments}}
-    <h3>{{assessmentheader}}</h3>
+    <h3 class="h4 pb-2">{{assessmentheader}}</h3>
     {{#assessmentmods}}
         {{> block_my_feedback/mods }}
-        <hr>
     {{/assessmentmods}}
 {{/showassessments}}
 
 {{#showmarkings}}
-    <h3>{{markingheader}}</h3>
+    <h3 class="h4 pb-2">{{markingheader}}</h3>
     {{#markingmods}}
         {{> block_my_feedback/mods }}
-        <hr>
     {{/markingmods}}
 {{/showmarkings}}
 
-{{#showfeedbacktrackerlink}}
-<div class="bg-light pt-2 pb-3 px-3">
-    <a href="{{{ config.wwwroot }}}/report/feedback_tracker/">
-        <i class="fa-solid fa-circle-arrow-right mr-2" aria-hidden="true"></i>{{#str}} feedbackreport, block_my_feedback {{/str}}
-    </a>
-    <br>
-    <small>{{#str}} feedbackreportdescription, block_my_feedback {{/str}}</small>
+<div class="my-feedback-all-feedback border-bottom border-top border-primary py-3 mb-3 d-flex align-items-baseline position-relative">
+    <i class="fa-solid fa-arrow-right-long me-3 flex-shrink-0" aria-hidden="true"></i>
+    <div>
+        <a href="{{{ config.wwwroot }}}/report/feedback_tracker/" class="stretched-link">
+            {{#str}} feedbackreport, block_my_feedback {{/str}}
+        </a>
+        <small class="d-block">{{#str}} feedbackreportdescription, block_my_feedback {{/str}}</small>
+    </div>
 </div>
-<hr>
-{{/showfeedbacktrackerlink}}
