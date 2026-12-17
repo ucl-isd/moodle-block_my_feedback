@@ -22,8 +22,19 @@ use block_my_feedback\local\student;
 use context_course;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
+#[CoversMethod(student::class, 'get_submissions')]
+#[CoversMethod(student::class, 'fetch_feedback')]
+#[CoversMethod(student::class, 'is_student')]
+#[CoversMethod(marker::class, 'dates_in_range')]
+#[CoversMethod(marker::class, 'is_marker')]
 /**
  * PHPUnit block_my_feedback tests
+ *
+ * @covers \block_my_feedback\local\student::get_submissions
+ * @covers \block_my_feedback\local\student::fetch_feedback
+ * @covers \block_my_feedback\local\student::is_student
+ * @covers \block_my_feedback\local\marker::dates_in_range
+ * @covers \block_my_feedback\local\marker::is_marker
  *
  * @package    block_my_feedback
  * @category   test
@@ -32,11 +43,6 @@ use PHPUnit\Framework\Attributes\CoversMethod;
  * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
  * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
-#[CoversMethod(student::class, 'get_submissions')]
-#[CoversMethod(student::class, 'fetch_feedback')]
-#[CoversMethod(student::class, 'is_student')]
-#[CoversMethod(marker::class, 'dates_in_range')]
-#[CoversMethod(marker::class, 'is_marker')]
 final class my_feedback_test extends advanced_testcase {
     /** @var \stdClass The course used in tests. */
     private \stdClass $course;
