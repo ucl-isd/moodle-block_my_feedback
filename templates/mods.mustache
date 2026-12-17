@@ -31,11 +31,17 @@
 }}
 
 {{! Mods for feedback and marking. }}
-<div class="d-flex position-relative my-3 pb-1">
+<div class="my-feedback-assessment d-flex position-relative my-3 pb-1">
 
-    <div class="me-3 bg-cover rounded-circle flex-shrink-0 {{#initials}}userinitials size-50{{/initials}}"
-        style="{{^initials}}background-image: url('{{{icon}}}'); {{/initials}}height: 50px; width: 50px;"
-        aria-hidden="true">{{initials}}</div>
+    {{#initials}}
+        <div class="my-feedback-image me-3 flex-shrink-0 userinitials size-50" aria-hidden="true">{{initials}}</div>
+    {{/initials}}
+    {{^initials}}
+        {{#icon}}
+            <div class="my-feedback-image me-3 bg-cover rounded-circle flex-shrink-0"
+                style="background-image: url('{{{icon}}}'); height: 50px; width: 50px;" aria-hidden="true"></div>
+        {{/icon}}
+    {{/initials}}
 
     <div>
         <div class="line-clamp-1 text-muted">
