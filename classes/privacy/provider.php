@@ -18,8 +18,10 @@
  * Privacy Subsystem implementation for block_my_feedback.
  *
  * @package    block_my_feedback
- * @copyright  2023 Stuart Lamour
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 
 namespace block_my_feedback\privacy;
@@ -27,8 +29,10 @@ namespace block_my_feedback\privacy;
 /**
  * Privacy Subsystem for block_my_feedback implementing null_provider.
  *
- * @copyright  2023 Stuart Lamour
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 class provider implements \core_privacy\local\metadata\null_provider {
     /**

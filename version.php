@@ -17,15 +17,16 @@
 /**
  * Version details
  *
- * @package   block_my_feedback
- * @copyright 2023 onwards UCL
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @author    Stuart Lamour
+ * @package    block_my_feedback
+ * @copyright  2023 onwards University College London {@link https://www.ucl.ac.uk/}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Stuart Lamour <s.lamour@ucl.ac.uk>
+ * @author     Matthias Opitz <m.opitz@ucl.ac.uk>
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026100600;            // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version   = 2026121600;            // The current plugin version (Date: YYYYMMDDXX).
 $plugin->release   = '2.1';
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->requires  = 2024042200;            // Requires this Moodle version.
