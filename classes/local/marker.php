@@ -206,6 +206,7 @@ class marker {
             $assess->url = new moodle_url('/mod/' . $mod->modname . '/view.php', ['id' => $mod->id]);
             $course->image ??= course_summary_exporter::get_course_image($course);
             $assess->icon = $course->image;
+            $assess->iscourseimage = true;
             $marking[] = $assess;
             if (count($marking) === course::ITEMS_PER_LIST) {
                 break;

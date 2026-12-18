@@ -16,6 +16,7 @@
     Example context (json):
     {
         "icon": "https://example.com/course-image.png",
+        "iscourseimage": true,
         "coursename": "A course",
         "name": "An assessment",
         "url": "/mod/assign/view.php?id=1",
@@ -32,7 +33,8 @@
     {{/initials}}
     {{^initials}}
         {{#icon}}
-            <div class="my-feedback-image me-3 bg-cover rounded-circle flex-shrink-0"
+            <div class="my-feedback-image me-3 bg-cover flex-shrink-0
+                {{#iscourseimage}}course-thumbnail{{/iscourseimage}}{{^iscourseimage}}rounded-circle{{/iscourseimage}}"
                 style="background-image: url('{{{icon}}}'); height: 50px; width: 50px;" aria-hidden="true"></div>
         {{/icon}}
     {{/initials}}

@@ -119,6 +119,7 @@ class student {
                 // Otherwise return course image.
                 $course->image ??= course_summary_exporter::get_course_image($course);
                 $feedback->icon = $course->image;
+                $feedback->iscourseimage = true;
             }
 
             $feedbacks[] = $feedback;
